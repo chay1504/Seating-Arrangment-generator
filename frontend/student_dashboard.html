@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSeating.AI - Student Dashboard</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Student Dashboard Specific Styles */
+        .student-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--secondary-yellow);
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-nav .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .student-nav .logo span {
+            color: var(--primary-blue);
+        }
+
+        .student-info-badge {
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-right: 1rem;
+            border: 2px solid var(--dark);
+        }
+
+        /* Student Exam Cards */
+        .student-exam-card {
+            background: white;
+            border: 3px solid var(--dark);
+            padding: 1.5rem 2rem;
+            box-shadow: 6px 6px 0px var(--dark);
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .student-exam-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--dark);
+            background: var(--bg-light);
+        }
+
+        .student-exam-card h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.3rem;
+        }
+
+        .student-exam-card .exam-date {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .student-exam-card .arrow {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        /* Seat Details Card */
+        .seat-details-card {
+            background: white;
+            border: 3px solid var(--dark);
+            box-shadow: 8px 8px 0px var(--dark);
+            padding: 2rem;
+        }
+
+        .seat-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .seat-detail-item {
+            background: var(--bg-light);
+            border: 3px solid var(--dark);
+            padding: 1rem;
+        }
+
+        .seat-detail-item label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .seat-detail-item .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .seat-detail-item .value.highlight {
+            color: var(--primary-blue);
+            font-size: 1.4rem;
+        }
+
+        /* Seat highlight animation */
+        .seat-highlight {
+            background: var(--primary-blue) !important;
+            color: white !important;
+            box-shadow: 0 0 20px var(--primary-blue), 0 0 40px rgba(0, 102, 255, 0.3) !important;
+            transform: scale(1.15) !important;
+            animation: pulse 2s infinite;
+            z-index: 10;
+            position: relative;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px var(--primary-blue), 0 0 40px rgba(0, 102, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 30px var(--primary-blue), 0 0 60px rgba(0, 102, 255, 0.5);
+            }
+        }
+
+        /* Dim other seats */
+        .seat-dimmed {
+            opacity: 0.15;
+            background-color: var(--bg-cream) !important;
+            color: transparent !important;
+            pointer-events: none;
+        }
+
+        /* Back button */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-cream);
+            border: 3px solid var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            transition: all 0.15s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-yellow);
+            transform: translateX(-4px);
+        }
+
+        /* Page Title */
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--dark);
+        }
+
+        .page-title::before {
+            content: '';
+            width: 8px;
+            height: 40px;
+            background: var(--secondary-yellow);
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-light);
+            border: 3px dashed var(--dark);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <nav class="student-nav">
+        <a href="landing.html" class="logo">ExamSeating<span>.Student</span></a>
+        <div>
+            <span id="student-info" class="student-info-badge">👨‍🎓 Student Mode</span>
+            <button class="btn btn-danger" onclick="logoutStudent()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="exams-list-section">
+            <h1 class="page-title">📋 Your Upcoming Exams</h1>
+            <div id="student-exams-list">
+                <!-- Exams will be loaded here -->
+                <p style="color: var(--text-muted);">Loading exams...</p>
+            </div>
+        </div>
+
+        <div id="seat-view-section" class="hidden">
+            <button class="back-btn" onclick="backToExams()">← Back to Exams</button>
+
+            <div class="seat-details-card">
+                <h2 id="exam-title-display" style="margin-bottom: 1.5rem;">📝 Exam Details</h2>
+
+                <div class="seat-details-grid">
+                    <div class="seat-detail-item">
+                        <label>📅 Date</label>
+                        <div id="exam-date-display" class="value"></div>
+                    </div>
+                    <div class="seat-detail-item">
+                        <label>🏛️ Exam Hall</label>
+                        <div id="exam-hall-display" class="value"></div>
+                    </div>
+                    <div class="seat-detail-item">
+                        <label>💺 Your Seat</label>
+                        <div id="exam-seat-display" class="value highlight"></div>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">🗺️ Hall Layout</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.9rem;">
+                    Your seat is highlighted in blue. Look for the glowing seat!
+                </p>
+                <div id="visual-seat-container" class="classroom-map">
+                    <!-- Visual representation will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if student logged in
+        if (!localStorage.getItem('student_token')) {
+            window.location.href = 'index.html';
+        }
+
+        // Initial Load
+        loadStudentExams();
+
+        function logoutStudent() {
+            localStorage.removeItem('student_token');
+            localStorage.removeItem('token');
+            window.location.href = 'landing.html';
+        }
+
+        function backToExams() {
+            document.getElementById('seat-view-section').classList.add('hidden');
+            document.getElementById('exams-list-section').classList.remove('hidden');
+        }
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorRing = document.querySelector('.cursor-ring');
+
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Add hover effects to interactive elements
+        function addCursorHoverListeners() {
+            const hoverElements = document.querySelectorAll('a, button, .btn, input, select, .student-exam-card, .back-btn');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        addCursorHoverListeners(); // Initialize
+
+        // Setup observer for dynamic elements
+        const observer = new MutationObserver((mutations) => {
+            addCursorHoverListeners();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Mouse down/up effects
+        document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
+        document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
+    </script>
+</body>
+
+</html>

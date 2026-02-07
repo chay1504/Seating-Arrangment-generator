@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSeating.AI - Smart Exam Seating Arrangement System</title>
+    <meta name="description"
+        content="Automate your exam seating arrangements with our smart anti-cheating algorithm. Save time, prevent cheating, and give students easy access to their seats.">
+    <link rel="stylesheet" href="landing.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                ExamSeating<span class="logo-accent">.AI</span>
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#benefits">Benefits</a>
+                <a href="index.html" class="btn btn-primary">Get Started</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#features" onclick="toggleMobileMenu()">Features</a>
+        <a href="#how-it-works" onclick="toggleMobileMenu()">How It Works</a>
+        <a href="#benefits" onclick="toggleMobileMenu()">Benefits</a>
+        <a href="index.html" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">✨ Smart Seating System</div>
+                <h1>Exam Seating Made <span class="text-accent">Effortless</span></h1>
+                <p class="hero-subtitle">
+                    Automate your exam seating arrangements with our intelligent anti-cheating algorithm.
+                    No more manual work, no more adjacent same-branch students.
+                </p>
+                <div class="hero-cta">
+                    <a href="index.html" class="btn btn-primary btn-lg">
+                        Get Started Free
+                        <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        See Features
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Automated</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Cheating Risk</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">∞</span>
+                        <span class="stat-label">Time Saved</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1">
+                    <div class="card-icon">🏛️</div>
+                    <div class="card-text">Hall A - 40 Seats</div>
+                </div>
+                <div class="floating-card card-2">
+                    <div class="card-icon">👨‍🎓</div>
+                    <div class="card-text">CSE-3-A: 60 Students</div>
+                </div>
+                <div class="floating-card card-3">
+                    <div class="card-icon">✅</div>
+                    <div class="card-text">Seating Generated!</div>
+                </div>
+                <div class="seating-preview">
+                    <div class="seat-grid">
+                        <div class="seat seat-cse">CSE</div>
+                        <div class="seat seat-ece">ECE</div>
+                        <div class="seat seat-mech">ME</div>
+                        <div class="seat seat-cse">CSE</div>
+                        <div class="seat seat-eee">EEE</div>
+                        <div class="seat seat-cse">CSE</div>
+                        <div class="seat seat-mech">ME</div>
+                        <div class="seat seat-ece">ECE</div>
+                        <div class="seat seat-eee">EEE</div>
+                        <div class="seat seat-ece">ECE</div>
+                        <div class="seat seat-cse">CSE</div>
+                        <div class="seat seat-mech">ME</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <div class="hero-decoration deco-1"></div>
+        <div class="hero-decoration deco-2"></div>
+        <div class="hero-decoration deco-3"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2>Everything You Need for <span class="text-accent">Perfect</span> Exam Seating</h2>
+                <p>A complete solution to manage exam halls, classrooms, students, and generate smart seating
+                    arrangements.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon icon-blue">🏛️</div>
+                    <h3>Exam Hall Management</h3>
+                    <p>Configure halls with custom rows, benches per row, and students per bench. Visualize your hall
+                        layout instantly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-yellow">📚</div>
+                    <h3>Class Organization</h3>
+                    <p>Create logical classrooms by branch, year, and section. Keep your student data perfectly
+                        organized.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-green">📤</div>
+                    <h3>Bulk Student Import</h3>
+                    <p>Upload students via Excel or CSV files. Import name, roll number, and hall ticket in seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-coral">🔀</div>
+                    <h3>Smart Seating Algorithm</h3>
+                    <p>Our anti-cheating algorithm ensures no two students from the same branch sit adjacent -
+                        horizontally, vertically, or diagonally.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-purple">📊</div>
+                    <h3>Export Options</h3>
+                    <p>Download seating arrangements as professional PDF or Excel files. Ready to print and distribute.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon icon-teal">🎓</div>
+                    <h3>Student Portal</h3>
+                    <p>Students can log in with their roll number and view their exact seat location with a visual map.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Process</span>
+                <h2>How It <span class="text-accent">Works</span></h2>
+                <p>Four simple steps to go from chaos to perfectly organized exam seating.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-content">
+                        <h3>Create Exam Halls</h3>
+                        <p>Define your physical exam halls with rows, benches, and capacity. Set up as many halls as you
+                            need.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">🏛️</div>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-content">
+                        <h3>Set Up Classrooms</h3>
+                        <p>Create logical classrooms by branch (CSE, ECE, etc.), year, and section. Import students via
+                            Excel/CSV.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">📚</div>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-content">
+                        <h3>Create Exam</h3>
+                        <p>Select which halls and classrooms to include. Click generate and our algorithm does the rest.
+                        </p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">🔀</div>
+                    </div>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <div class="step-content">
+                        <h3>Download & Share</h3>
+                        <p>Export as PDF or Excel. Students can also log in to see their own seat allocation.</p>
+                    </div>
+                    <div class="step-visual">
+                        <div class="step-icon">📊</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seating Preview Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Preview</span>
+                <h2>Visual Seating <span class="text-accent">Charts</span></h2>
+                <p>See exactly how students are arranged with our color-coded visual representation.</p>
+            </div>
+            <div class="demo-container">
+                <div class="demo-card">
+                    <div class="demo-header">
+                        <span class="demo-title">Hall A - Mid Semester Exam</span>
+                        <div class="demo-badge">Live Preview</div>
+                    </div>
+                    <div class="demo-grid">
+                        <div class="demo-row">
+                            <div class="demo-seat branch-1">CSE<br><small>21001</small></div>
+                            <div class="demo-seat branch-2">ECE<br><small>21045</small></div>
+                            <div class="demo-seat branch-3">ME<br><small>21089</small></div>
+                            <div class="demo-seat branch-4">EEE<br><small>21120</small></div>
+                        </div>
+                        <div class="demo-row">
+                            <div class="demo-seat branch-2">ECE<br><small>21046</small></div>
+                            <div class="demo-seat branch-3">ME<br><small>21090</small></div>
+                            <div class="demo-seat branch-4">EEE<br><small>21121</small></div>
+                            <div class="demo-seat branch-1">CSE<br><small>21002</small></div>
+                        </div>
+                        <div class="demo-row">
+                            <div class="demo-seat branch-3">ME<br><small>21091</small></div>
+                            <div class="demo-seat branch-1">CSE<br><small>21003</small></div>
+                            <div class="demo-seat branch-2">ECE<br><small>21047</small></div>
+                            <div class="demo-seat branch-3">ME<br><small>21092</small></div>
+                        </div>
+                    </div>
+                    <div class="demo-legend">
+                        <div class="legend-item"><span class="legend-color branch-1"></span> CSE</div>
+                        <div class="legend-item"><span class="legend-color branch-2"></span> ECE</div>
+                        <div class="legend-item"><span class="legend-color branch-3"></span> ME</div>
+                        <div class="legend-item"><span class="legend-color branch-4"></span> EEE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Benefits</span>
+                <h2>Why Choose <span class="text-accent">ExamSeating.AI</span>?</h2>
+                <p>Transform your exam management with these powerful advantages.</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Save Hours of Work</h3>
+                    <p>What used to take hours of manual arrangement now takes just seconds. Focus on what matters -
+                        education.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Prevent Cheating</h3>
+                    <p>Our smart algorithm ensures students from the same class never sit adjacent. Academic integrity
+                        guaranteed.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Easy Student Access</h3>
+                    <p>Students can log in and find their exact seat location. No more confusion on exam day.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🔒</div>
+                    <h3>Secure & Private</h3>
+                    <p>Your data stays safe. Each admin has their own isolated environment. Students see only their
+                        info.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-content">
+                    <h2>Ready to Transform Your Exam Management?</h2>
+                    <p>Join educational institutions that have already simplified their exam seating process.</p>
+                    <div class="cta-buttons">
+                        <a href="index.html" class="btn btn-dark btn-lg">
+                            Start Now — It's Free
+                            <span class="btn-arrow">→</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="cta-decoration">
+                    <div class="cta-shape shape-1"></div>
+                    <div class="cta-shape shape-2"></div>
+                    <div class="cta-shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        ExamSeating<span class="logo-accent">.AI</span>
+                    </a>
+                    <p>Making exam seating arrangements smart, fair, and effortless for educational institutions.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Product</h4>
+                        <a href="#features">Features</a>
+                        <a href="#how-it-works">How It Works</a>
+                        <a href="#benefits">Benefits</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Access</h4>
+                        <a href="index.html">Admin Login</a>
+                        <a href="index.html">Student Login</a>
+                        <a href="index.html">Register</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 ExamSeating.AI. Built with ❤️ for better education.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========================================
+        // Custom Cursor
+        // ========================================
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorRing = document.querySelector('.cursor-ring');
+
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        // Track mouse position
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Move dot instantly
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Animate ring with lag
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Cursor hover states
+        const hoverElements = document.querySelectorAll('a, button, .btn, .feature-card, .step, .benefit-card, .demo-seat, .seat, .floating-card, .legend-item, .stat-item');
+
+        hoverElements.forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+        // Cursor active state on click
+        document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
+        document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
+
+        // ========================================
+        // Scroll Progress Bar
+        // ========================================
+        const scrollProgress = document.querySelector('.scroll-progress');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // ========================================
+        // Smooth scroll for anchor links
+        // ========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========================================
+        // Mobile menu toggle
+        // ========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        // ========================================
+        // Navbar scroll effect
+        // ========================================
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ========================================
+        // Parallax effect on decorations
+        // ========================================
+        const decorations = document.querySelectorAll('.hero-decoration');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            decorations.forEach((deco, index) => {
+                const speed = (index + 1) * 0.1;
+                deco.style.transform = `translateY(${scrollY * speed}px) rotate(${15 + scrollY * 0.02}deg)`;
+            });
+        });
+
+        // ========================================
+        // Intersection Observer for scroll animations
+        // ========================================
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+
+                    // Animate text-accent underlines
+                    const accents = entry.target.querySelectorAll('.text-accent');
+                    accents.forEach(accent => {
+                        setTimeout(() => accent.classList.add('animate-underline'), 300);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animatable elements
+        document.querySelectorAll('.feature-card, .step, .step-connector, .benefit-card, .demo-card, .section-header, .section-badge').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========================================
+        // Hero section visibility on load
+        // ========================================
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.hero').classList.add('visible');
+
+                // Animate hero text accent
+                setTimeout(() => {
+                    document.querySelector('.hero .text-accent').classList.add('animate-underline');
+                }, 500);
+            }, 100);
+        });
+    </script>
+</body>
+
+</html>

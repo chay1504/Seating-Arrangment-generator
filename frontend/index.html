@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSeating.AI - Login</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="auth-container">
+        <div class="card fade-in">
+            <a href="landing.html" class="back-link">← Back to Home</a>
+            <h1>Welcome Back</h1>
+            <p class="auth-subtitle">Login to manage your exam seating arrangements</p>
+
+            <div id="login-toggle">
+                <button id="btn-admin" class="btn btn-primary" onclick="switchLogin('admin')">Admin</button>
+                <button id="btn-student" class="btn" onclick="switchLogin('student')">Student</button>
+            </div>
+
+            <div id="login-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" placeholder="Enter your username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="login()">
+                    Login as Admin →
+                </button>
+                <p class="auth-footer">
+                    Don't have an account? <a href="#" onclick="toggleAuth()">Register here</a>
+                </p>
+            </div>
+
+            <div id="student-login-form" class="hidden">
+                <div class="input-group">
+                    <label>Roll Number</label>
+                    <input type="text" id="student-roll" placeholder="Enter your roll number">
+                </div>
+                <div class="input-group">
+                    <label>Hall Ticket Number</label>
+                    <input type="password" id="student-hall-ticket" placeholder="Enter your hall ticket">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="studentLogin()">
+                    View My Seat →
+                </button>
+            </div>
+
+            <div id="register-form" class="hidden">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Choose a password">
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="register()">
+                    Create Account →
+                </button>
+                <p class="auth-footer">
+                    Already have an account? <a href="#" onclick="toggleAuth()">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Animated background decorations */
+        .bg-decoration {
+            position: fixed;
+            border: 3px solid var(--dark);
+            z-index: -1;
+            opacity: 0.6;
+        }
+
+        /* Multiple floating shapes */
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            background: var(--secondary-yellow);
+            top: 8%;
+            right: 10%;
+            transform: rotate(15deg);
+            animation: float1 6s ease-in-out infinite;
+        }
+
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            background: var(--accent-coral);
+            bottom: 15%;
+            left: 8%;
+            border-radius: 50%;
+            animation: float2 5s ease-in-out infinite;
+        }
+
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-blue);
+            top: 60%;
+            right: 5%;
+            transform: rotate(-10deg);
+            animation: float3 7s ease-in-out infinite;
+        }
+
+        .shape-4 {
+            width: 50px;
+            height: 50px;
+            background: var(--success-green);
+            top: 20%;
+            left: 5%;
+            animation: float2 4s ease-in-out infinite;
+        }
+
+        .shape-5 {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-purple);
+            bottom: 25%;
+            right: 15%;
+            border-radius: 50%;
+            transform: rotate(25deg);
+            animation: float1 5.5s ease-in-out infinite;
+        }
+
+        .shape-6 {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-yellow);
+            bottom: 8%;
+            left: 20%;
+            transform: rotate(45deg);
+            animation: float3 6s ease-in-out infinite;
+        }
+
+        /* Grid pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(26, 26, 26, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 26, 26, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* Floating animations */
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(15deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(25deg);
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-15px) scale(1.05);
+            }
+        }
+
+        @keyframes float3 {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateY(-25px) rotate(-5deg);
+            }
+        }
+
+        /* Auth-specific styles */
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-blue);
+            transform: translateX(-4px);
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        #login-toggle {
+            margin-bottom: 2rem;
+        }
+
+        #login-toggle .btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+        }
+
+        #login-toggle .btn:first-child {
+            border-right: none;
+        }
+
+        #login-toggle .btn:not(.btn-primary) {
+            background: var(--bg-cream);
+            box-shadow: none;
+        }
+
+        #login-toggle .btn:not(.btn-primary):hover {
+            background: var(--bg-light);
+        }
+
+        .auth-container .card h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2.2rem;
+        }
+
+        .auth-container .card {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Brand accent line */
+        .brand-accent {
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-blue);
+            margin: 0 auto 1.5rem;
+        }
+    </style>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration shape-1"></div>
+    <div class="bg-decoration shape-2"></div>
+    <div class="bg-decoration shape-3"></div>
+    <div class="bg-decoration shape-4"></div>
+    <div class="bg-decoration shape-5"></div>
+    <div class="bg-decoration shape-6"></div>
+
+    <script src="app.js"></script>
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('token')) {
+            window.location.href = 'dashboard.html';
+        }
+        if (localStorage.getItem('student_token')) {
+            window.location.href = 'student_dashboard.html';
+        }
+
+        function toggleAuth() {
+            document.getElementById('login-form').classList.toggle('hidden');
+            document.getElementById('register-form').classList.toggle('hidden');
+            document.getElementById('login-toggle').classList.toggle('hidden');
+        }
+
+        function switchLogin(type) {
+            const adminBtn = document.getElementById('btn-admin');
+            const studentBtn = document.getElementById('btn-student');
+
+            if (type === 'admin') {
+                document.getElementById('login-form').classList.remove('hidden');
+                document.getElementById('student-login-form').classList.add('hidden');
+
+                adminBtn.classList.add('btn-primary');
+                adminBtn.style.background = '';
+                adminBtn.style.color = '';
+                studentBtn.classList.remove('btn-primary');
+                studentBtn.style.background = 'var(--bg-cream)';
+                studentBtn.style.color = 'var(--dark)';
+            } else {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('student-login-form').classList.remove('hidden');
+
+                studentBtn.classList.add('btn-primary');
+                studentBtn.style.background = '';
+                studentBtn.style.color = '';
+                adminBtn.classList.remove('btn-primary');
+                adminBtn.style.background = 'var(--bg-cream)';
+                adminBtn.style.color = 'var(--dark)';
+            }
+        }
+
+        // Custom Cursor Logic
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorRing = document.querySelector('.cursor-ring');
+
+        let mouseX = 0, mouseY = 0;
+        let ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        // Add hover effects to interactive elements
+        function addCursorHoverListeners() {
+            const hoverElements = document.querySelectorAll('a, button, .btn, input');
+            hoverElements.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        addCursorHoverListeners(); // Initialize
+
+        // Setup observer for dynamic elements
+        const observer = new MutationObserver((mutations) => {
+            addCursorHoverListeners();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+
+        // Mouse down/up effects
+        document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
+        document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
+    </script>
+</body>
+
+</html>
